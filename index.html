@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mata Mosquito - Início</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        /**
+         * Lógica de Redirecionamento: Captura o nível e envia via URL
+         */
+        function iniciarJogo() {
+            const nivel = document.getElementById('nivel').value;
+
+            if (nivel === '') {
+                alert('Por favor, selecione um nível para começar!');
+                return false;
+            }
+
+            // O redirecionamento leva o nível como parâmetro após a '?'
+            window.location.href = "app.html?" + nivel;
+        }
+    </script>
+</head>
+<body class="bg-dark text-white">
+    
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col d-flex justify-content-center">
+                <img src="imagens/game.png" alt="Logo Mata Mosquito" class="img-fluid">
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col d-flex justify-content-center">
+                <div class="form-group w-50">
+                    <select class="form-control form-control-lg" id="nivel">
+                        <option value="">-- Selecione a dificuldade --</option>
+                        <option value="normal">Normal (Iniciante)</option>
+                        <option value="dificil">Difícil (Intermediário)</option>
+                        <option value="chucknorris">Chuck Norris (Impossível)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col d-flex justify-content-center">
+                <button type="button" class="btn btn-danger btn-lg px-5 py-3 shadow" onclick="iniciarJogo()">
+                    INICIAR CAÇA!
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
